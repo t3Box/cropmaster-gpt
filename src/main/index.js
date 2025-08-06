@@ -19,9 +19,15 @@ function createWindow() {
     }
   });
   if (isDev) {
-    win.loadURL(process.env['DEV_SERVER_URL']);
+    // 在開發模式下 electron-vite 會啟動一個 dev server，透過環境變數傳入 URL
+    const devUrl =
+      process.env['DEV_SERVER_URL'] ||
+      process.env['ELECTRON_RENDERER_URL'] ||
+      'http://localhost:5173';
+    win.loadURL(devUrl);
     win.webContents.openDevTools();
   } else {
+    // 生產模式載入打包後的 index.html
     win.loadFile(path.join(__dirname, '../../dist/index.html'));
   }
 }
