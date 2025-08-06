@@ -2,7 +2,7 @@
   "name": "cropmaster",
   "version": "1.0.0",
   "description": "CropMaster 是一個 macOS 桌面應用程式，用來將大型圖片依照設定切割成多個小圖。",
-  "main": "main.js",
+  "main": "./dist-electron/main/index.js",
   "scripts": {
     "dev": "electron-vite dev",
     "build": "electron-vite build",

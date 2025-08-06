@@ -60,8 +60,8 @@ npm run pack -- --mac --sign "Developer ID Application: YOUR_NAME"
 
 ```
 cropmaster/
-├── main.js               # Electron 主進程，管理視窗與 IPC
-├── preload.js            # 安全地暴露 API 給 renderer
+├── src/main/index.js     # Electron 主進程，管理視窗與 IPC
+├── src/preload/index.js  # 安全地暴露 API 給 renderer
 ├── electron.vite.config.js  # electron-vite 設定
 ├── vite.config.js        # 前端 Vite 設定
 ├── util/

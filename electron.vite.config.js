@@ -8,8 +8,8 @@ const react = require('@vitejs/plugin-react');
  * 此檔案完全以 JavaScript 撰寫，符合本專案不使用 TypeScript 的要求。
  */
 module.exports = defineConfig({
+  // 主進程設定：使用預設的 entry (src/main/index.js)，僅調整輸出位置與 sourcemap
   main: {
-    entry: 'main.js',
     vite: {
       build: {
         sourcemap: true,
@@ -17,11 +17,8 @@ module.exports = defineConfig({
       }
     }
   },
+  // preload 設定：採用預設 src/preload/index.js
   preload: {
-    // 指定 preload 的輸入，必須是絕對路徑
-    input: {
-      preload: resolve(__dirname, 'preload.js')
-    },
     vite: {
       build: {
         sourcemap: true
