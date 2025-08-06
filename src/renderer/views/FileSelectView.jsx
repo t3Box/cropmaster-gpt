@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { AppContext } from '../context/AppContext.jsx';
 
 const FileSelectView = () => {
-  const { filePath, setFilePath } = useContext(AppContext);
+  const { filePath, setFilePath, fileURL, setFileURL } = useContext(AppContext);
   const [dragActive, setDragActive] = useState(false);
   const navigate = useNavigate();
 
@@ -11,6 +11,10 @@ const FileSelectView = () => {
     if (!file) return;
     const path = file.path || file.webkitRelativePath || file.name;
     setFilePath(path);
+    // 釋放先前的物件 URL，避免記憶體泄漏
+    if (fileURL) URL.revokeObjectURL(fileURL);
+    const url = URL.createObjectURL(file);
+    setFileURL(url);
   };
 
   const handleChange = (e) => {

@@ -4,6 +4,7 @@ export const AppContext = createContext(null);
 
 export const AppProvider = ({ children }) => {
   const [filePath, setFilePath] = useState('');
+  const [fileURL, setFileURL] = useState('');
   const [config, setConfig] = useState({
     rows: 5,
     cols: 8,
@@ -15,7 +16,18 @@ export const AppProvider = ({ children }) => {
   const [prefix, setPrefix] = useState('crop_');
   return (
     <AppContext.Provider
-      value={{ filePath, setFilePath, config, setConfig, destDir, setDestDir, prefix, setPrefix }}
+      value={{
+        filePath,
+        setFilePath,
+        fileURL,
+        setFileURL,
+        config,
+        setConfig,
+        destDir,
+        setDestDir,
+        prefix,
+        setPrefix
+      }}
     >
       {children}
     </AppContext.Provider>

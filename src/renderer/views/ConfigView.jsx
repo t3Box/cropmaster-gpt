@@ -3,17 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { AppContext } from '../context/AppContext.jsx';
 
 const ConfigView = () => {
-  const { filePath, config, setConfig } = useContext(AppContext);
+  const { filePath, fileURL, config, setConfig } = useContext(AppContext);
   const canvasRef = useRef(null);
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!filePath) return;
+    if (!fileURL) return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext('2d');
     const img = new Image();
-    const prefix = filePath.startsWith('file://') ? '' : 'file://';
-    img.src = `${prefix}${filePath}`;
+    // 使用 object URL 作為來源，避免檔案權限問題
+    img.src = fileURL;
     img.onload = () => draw(img, ctx);
 
     function draw(image, context) {
@@ -60,7 +60,7 @@ const ConfigView = () => {
     setConfig({ ...config, [key]: value });
   };
 
-  if (!filePath) {
+  if (!fileURL) {
     return (
       <div style={{ padding: '2rem' }}>
         <p>未選擇檔案，請先回到上一步。</p>
