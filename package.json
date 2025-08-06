@@ -1,0 +1,57 @@
+{
+  "name": "cropmaster",
+  "version": "1.0.0",
+  "description": "CropMaster 是一個 macOS 桌面應用程式，用來將大型圖片依照設定切割成多個小圖。",
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "pack": "electron-builder --mac",
+    "lint": "eslint . --ext .js,.jsx",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:ui": "vitest --ui",
+    "test:e2e": "playwright test",
+    "prepare": "husky install"
+  },
+  "build": {
+    "mac": {
+      "target": "dir",
+      "artifactName": "${productName}.app",
+      "gatekeeperAssess": false,
+      "hardenedRuntime": false
+    },
+    "asar": false,
+    "files": [
+      "dist-electron",
+      "dist"
+    ],
+    "directories": {
+      "buildResources": "resources"
+    }
+  },
+  "author": "t3",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^28.2.0",
+    "electron-builder": "^24.7.0",
+    "electron-vite": "^1.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.15.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.3",
+    "@testing-library/react": "^14.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.53.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "husky": "^8.0.3",
+    "playwright": "^1.39.0",
+    "prettier": "^3.0.3",
+    "vite": "^4.4.9",
+    "vitest": "^1.4.0"
+  }
+}

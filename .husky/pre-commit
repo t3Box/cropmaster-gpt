@@ -1,0 +1,6 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+# 執行 lint 與單元測試，確保程式品質
+npm run lint
+npm test
