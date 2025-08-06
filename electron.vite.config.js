@@ -31,7 +31,7 @@ module.exports = defineConfig({
       plugins: [react()],
       resolve: {
         alias: {
-          '@': resolve(__dirname, 'src')
+          '@': resolve(__dirname, 'src/renderer')
         }
       }
     }

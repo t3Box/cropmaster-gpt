@@ -66,7 +66,8 @@ cropmaster/
 ├── vite.config.js        # 前端 Vite 設定
 ├── util/
 │   └── sharp.js          # 封裝 sharp 裁切邏輯
-├── src/
+├── src/renderer/
+│   ├── index.html        # 前端 HTML 入口
 │   ├── index.jsx         # React 入口
 │   ├── App.jsx           # 路由定義
 │   ├── context/
