@@ -28,7 +28,7 @@ function createWindow() {
     win.webContents.openDevTools();
   } else {
     // 生產模式載入打包後的 index.html
-    win.loadFile(path.join(__dirname, '../../dist/index.html'));
+    win.loadFile(path.join(__dirname, '../renderer/index.html'));
   }
 }
 

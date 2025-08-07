@@ -8793,6 +8793,7 @@ var DataRouterStateHook;
 const AppContext = reactExports.createContext(null);
 const AppProvider = ({ children }) => {
   const [filePath, setFilePath] = reactExports.useState("");
+  const [fileURL, setFileURL] = reactExports.useState("");
   const [config, setConfig] = reactExports.useState({
     rows: 5,
     cols: 8,
@@ -8805,13 +8806,24 @@ const AppProvider = ({ children }) => {
   return /* @__PURE__ */ React.createElement(
     AppContext.Provider,
     {
-      value: { filePath, setFilePath, config, setConfig, destDir, setDestDir, prefix, setPrefix }
+      value: {
+        filePath,
+        setFilePath,
+        fileURL,
+        setFileURL,
+        config,
+        setConfig,
+        destDir,
+        setDestDir,
+        prefix,
+        setPrefix
+      }
     },
     children
   );
 };
 const FileSelectView = () => {
-  const { filePath, setFilePath } = reactExports.useContext(AppContext);
+  const { filePath, setFilePath, fileURL, setFileURL } = reactExports.useContext(AppContext);
   const [dragActive, setDragActive] = reactExports.useState(false);
   const navigate = useNavigate();
   const handleFile = (file) => {
@@ -8819,6 +8831,10 @@ const FileSelectView = () => {
       return;
     const path = file.path || file.webkitRelativePath || file.name;
     setFilePath(path);
+    if (fileURL)
+      URL.revokeObjectURL(fileURL);
+    const url = URL.createObjectURL(file);
+    setFileURL(url);
   };
   const handleChange = (e) => {
     const file = e.target.files[0];
@@ -8906,17 +8922,16 @@ const FileSelectView = () => {
   );
 };
 const ConfigView = () => {
-  const { filePath, config, setConfig } = reactExports.useContext(AppContext);
+  const { filePath, fileURL, config, setConfig } = reactExports.useContext(AppContext);
   const canvasRef = reactExports.useRef(null);
   const navigate = useNavigate();
   reactExports.useEffect(() => {
-    if (!filePath)
+    if (!fileURL)
       return;
     const canvas = canvasRef.current;
     const ctx = canvas.getContext("2d");
     const img = new Image();
-    const prefix = filePath.startsWith("file://") ? "" : "file://";
-    img.src = `${prefix}${filePath}`;
+    img.src = fileURL;
     img.onload = () => draw(img, ctx);
     function draw(image, context) {
       const cw = canvas.clientWidth;
@@ -8961,7 +8976,7 @@ const ConfigView = () => {
     value = Math.min(Math.max(value, min), max);
     setConfig({ ...config, [key]: value });
   };
-  if (!filePath) {
+  if (!fileURL) {
     return /* @__PURE__ */ React.createElement("div", { style: { padding: "2rem" } }, /* @__PURE__ */ React.createElement("p", null, "未選擇檔案，請先回到上一步。"), /* @__PURE__ */ React.createElement("button", { onClick: () => navigate("/select") }, "回到檔案選擇"));
   }
   return /* @__PURE__ */ React.createElement("div", { style: { display: "flex", padding: "1rem", height: "100%" } }, /* @__PURE__ */ React.createElement(

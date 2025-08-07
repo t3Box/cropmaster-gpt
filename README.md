@@ -43,8 +43,11 @@ npm run dev
 # 建立生產版 (編譯前端與主進程)
 npm run build
 
-# 產生 .app 目錄，並進行 Developer ID 簽名
+# 產生 .app ，並進行 Developer ID 簽名
 npm run pack -- --mac --sign "Developer ID Application: YOUR_NAME"
+
+# 產生 .app ，僅本機執行不送審上架
+npm run pack
 ```
 
 > [!IMPORTANT]
