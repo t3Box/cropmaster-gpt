@@ -1,7 +1,9 @@
-<!-- logo -->
-<p align="center">
-  <img src="{{file:file-F3z6wiUtsnrFsEEG9mDkr7}}" alt="CropMaster logo" width="120" />
-</p>
+✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨ 
+
+---
+# ✨這是一份使用Chat GPT Agent Mode代理生成的桌面軟體專案✨ 
+
+✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨✨ 
 
 # CropMaster
 
